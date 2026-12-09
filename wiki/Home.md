@@ -24,6 +24,8 @@
 | [13 — Config & Settings](Config-and-Settings) | CLI/TUI config precedence, env, defaults |
 | [14 — Licensing & Dependencies](Licensing-and-Dependencies) | The inline dependency-license rule, the permissive allow-list, copyleft/unknown barred |
 | [15 — Hardware & Platform](Hardware-and-Platform) | Cupertino on Apple / Material elsewhere, hardware as an adapter, serial + the mandatory BLE UART path, permissions |
+| [16 — App Identity & Distribution](Identity-and-Distribution) | Icon set (adaptive + legacy + each target), name, theme; what "shipped" means |
+| [17 — Theming](Theming) | One theme, both brightnesses, colour from tokens, type/icons/spacing, dark mode |
 | [Repo-doc templates](templates/README.md) | Copyable AGENTS/queue/CHANGELOG/README scaffolds per topology |
 
 ## Wiki

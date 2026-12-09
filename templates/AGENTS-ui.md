@@ -38,3 +38,4 @@ Use-case calls name the handle after its entity (`accountHandle`), never bare `h
 - `MarionetteBinding` init is `kDebugMode` **only**; `marionette_mcp` is a dev tool,
   never a release app dependency.
 - Contract suites never live here — they are core's (bible §1.2).
+- Ships with a real icon set, name and theme — never the framework's starter assets; the icon set is generated from one mark and graded in the gate (bible §16, §17).
