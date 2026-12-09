@@ -14,6 +14,12 @@
 - [defaultTargetPlatform](https://api.flutter.dev/flutter/foundation/defaultTargetPlatform.html) — the platform input an adaptive UI reads (§15.1); defined on web, desktop, and in tests.
 - [Nordic UART Service (NUS)](https://docs.nordicsemi.com/bundle/ncs-latest/page/nrf/libraries/bluetooth/services/nus.html) — the standard BLE serial bridge (write to RX `…0002…`, receive on TX `…0003…`); what a BLE UART adapter speaks (§15.4).
 - [Web Serial API](https://developer.chrome.com/docs/capabilities/serial) — Chromium-desktop serial access for the web target (§15.3).
+- [Android adaptive icons](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) — the background/foreground pair and the 108dp safe zone a modern launcher reads (§16.2).
+- [Apple app icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) — the opaque `AppIcon` catalog and its grid (§16.2).
+- [Web app manifest — icons](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) — `favicon` and maskable PWA icons (§16.2).
+- [Material 3](https://m3.material.io/) and [`ColorScheme.fromSeed`](https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html) — the seed-based colour system one theme function is built from (§17.1).
+- [WCAG 2.2 — Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) — the 4.5:1 / 3:1 numbers a theme measures against, not assumes (§17.3).
+- Estate brand tokens — the machine source of truth for colour on estate surfaces (`tokens/`); a theme references them and never retypes a hex (§17.3).
 
 ---
 [Home](Home) · [README](https://github.com/taybiz/dart-flutter-bible)

@@ -15,3 +15,5 @@
 - [Config & Settings](Config-and-Settings)
 - [Licensing & Dependencies](Licensing-and-Dependencies)
 - [Hardware & Platform](Hardware-and-Platform)
+- [Identity & Distribution](Identity-and-Distribution)
+- [Theming](Theming)
