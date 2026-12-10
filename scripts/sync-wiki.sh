@@ -52,6 +52,7 @@ sed -i \
   -e 's|](docs/15-hardware.md)|](Hardware-and-Platform)|g' \
   -e 's|](docs/16-identity-and-distribution.md)|](Identity-and-Distribution)|g' \
   -e 's|](docs/17-theming.md)|](Theming)|g' \
+  -e 's|](docs/18-packaging-and-installers.md)|](Packaging-and-Installers)|g' \
   -e "s|](docs/00-compact.md)|](https://github.com/${REPO}/blob/main/docs/00-compact.md)|g" \
   -e "s|](LICENSE)|](https://github.com/${REPO}/blob/main/LICENSE)|g" \
   "$OUT_DIR/Home.md"
@@ -73,6 +74,7 @@ copy_page 14-licensing            Licensing-and-Dependencies
 copy_page 15-hardware             Hardware-and-Platform
 copy_page 16-identity-and-distribution  Identity-and-Distribution
 copy_page 17-theming              Theming
+copy_page 18-packaging-and-installers  Packaging-and-Installers
 
 cat > "$OUT_DIR/_Sidebar.md" <<'SIDEBAR'
 **Dart/Flutter Bible**
@@ -94,6 +96,7 @@ cat > "$OUT_DIR/_Sidebar.md" <<'SIDEBAR'
 - [Hardware & Platform](Hardware-and-Platform)
 - [Identity & Distribution](Identity-and-Distribution)
 - [Theming](Theming)
+- [Packaging & Installers](Packaging-and-Installers)
 SIDEBAR
 }
 

@@ -26,6 +26,7 @@
 | [15 — Hardware & Platform](docs/15-hardware.md) | Cupertino on Apple / Material elsewhere, hardware as an adapter, serial + the mandatory BLE UART path, permissions |
 | [16 — App Identity & Distribution](docs/16-identity-and-distribution.md) | Icon set (adaptive + legacy + each target), name, theme; what "shipped" means |
 | [17 — Theming](docs/17-theming.md) | One theme, both brightnesses, colour from tokens, type/icons/spacing, dark mode |
+| [18 — Packaging & Installers](docs/18-packaging-and-installers.md) | The release artifact per target: MSIX on Windows, signed APK/AAB on Android, signed + scripted |
 | [Repo-doc templates](templates/README.md) | Copyable AGENTS/queue/CHANGELOG/README scaffolds per topology |
 
 ## Wiki

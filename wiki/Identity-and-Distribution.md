@@ -36,7 +36,7 @@ The **display name** and the **application id / bundle id** are declared once, a
 
 ### 16.5 "Shipped" means the store copy moved
 
-An app is shipped when it is built as a **release artifact and delivered** — to a store (F-Droid, a platform store) or a signed build to a device. The same no-hosted-CI rule holds (§2.10): the release is a script we run, not a hosted job. And the same read-back rule as the wiki holds — **shipped means the published artifact carries the identity, verified by reading it back**, not "the build succeeded". A build that was never published, or was published from a tree the identity gate did not see, is not shipped.
+An app is shipped when it is built as a **release artifact and delivered** — to a store (F-Droid, a platform store) or a signed build to a device. *Which* artifact that is per target — an MSIX on Windows, a signed APK/AAB on Android — and how it is built and signed is §18. The same no-hosted-CI rule holds (§2.10): the release is a script we run, not a hosted job. And the same read-back rule as the wiki holds — **shipped means the published artifact carries the identity, verified by reading it back**, not "the build succeeded". A build that was never published, or was published from a tree the identity gate did not see, is not shipped.
 
 The store listing is part of the identity too: it carries the name, the icon (from the set), a terse summary, and the licence (§14). A listing that disagrees with the app is a second truth (§1.3) — keep one.
 

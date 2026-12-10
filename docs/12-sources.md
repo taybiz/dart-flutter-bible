@@ -20,3 +20,7 @@
 - [Material 3](https://m3.material.io/) and [`ColorScheme.fromSeed`](https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html) — the seed-based colour system one theme function is built from (§17.1).
 - [WCAG 2.2 — Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) — the 4.5:1 / 3:1 numbers a theme measures against, not assumes (§17.3).
 - Estate brand tokens — the machine source of truth for colour on estate surfaces (`tokens/`); a theme references them and never retypes a hex (§17.3).
+- [Building Windows apps with Flutter](https://docs.flutter.dev/platform-integration/windows/building) — the release bundle, and MSIX named as the modern Windows package format (§18.1, §18.3).
+- [`msix` package](https://pub.dev/packages/msix) — builds and wraps the Flutter Windows bundle into a signed MSIX in one step (§18.2, §18.3).
+- [Create a certificate for package signing](https://learn.microsoft.com/windows/msix/package/create-certificate-package-signing) — the self-signed *test* certificate vs a real code-signing certificate (§18.3).
+- [Sign your app (Android)](https://developer.android.com/studio/publish/app-signing) — the keystore a release APK/AAB is signed with (§18.2).
