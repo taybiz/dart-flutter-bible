@@ -10,7 +10,7 @@
 | Docs | Terse `///` on declarations and their public members (1–2 lines, what+why) — **never as a file header** — dartdoc/pub.dev-ready |
 | Tests | `dart test` |
 | Dependencies | every declared dependency labelled inline with its SPDX license; permissive-only unless a recorded decision (§14) |
-| Line endings | a `.gitattributes` in every repo pinning `* text=auto eol=lf`; CRLF only for `*.bat`/`*.cmd`/`*.ps1` (§2.11) |
+| Line endings | a `.gitattributes` in every repo — **LF by default** (`* text=auto eol=lf`), CRLF only where the platform requires it (`*.bat`/`*.cmd`/`*.ps1`, plus a native Windows app's own files) (§2.11) |
 
 ### 2.1 Melos: the canonical script contract (required)
 
@@ -299,7 +299,9 @@ Three consequences, stated plainly:
 
 ### 2.11 Line endings are pinned in the repo, not the box
 
-Every repo — **any git-based project**, not only Dart ones — carries a **`.gitattributes`**, and its first rule is `* text=auto eol=lf`. Line endings then belong to the **repository**, not to whichever machine checked it out, so the bytes are identical on every box. CRLF is opted into only for the Windows shell scripts that need it:
+Every repo — **any git-based project**, not only Dart ones — carries a **`.gitattributes`**. Line endings then belong to the **repository**, not to whichever machine checked it out, so the bytes are identical on every box.
+
+**House style is LF, everywhere.** The file states that default and then opts CRLF in only where the platform genuinely requires it — never the reverse:
 
 ```
 * text=auto eol=lf
@@ -307,6 +309,8 @@ Every repo — **any git-based project**, not only Dart ones — carries a **`.g
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 ```
+
+**The files are not identical repo to repo, and should not be.** Those three lines are the *floor*, not a fixture to copy verbatim. Windows shell scripts (`.bat`/`.cmd`/`.ps1`) always need CRLF; a **native Windows app** may need more — its `.sln`/`.vcxproj`, `.rc`, `.manifest`, or whatever its toolchain mangles LF on. Add those as the project actually needs them, and no further: a blanket `* text=auto eol=crlf` throws away the LF house style for the many files that never cared. Be reasonable — force neither LF onto a file a Windows tool corrupts, nor CRLF onto a file that has no business with it.
 
 Why this is not optional: a Windows dev or agent box runs `core.autocrlf=true` by default. With **no** `.gitattributes`, git checks every LF blob out as **CRLF**, and any checked-in *generated* file then reports a **phantom diff** — a file git calls modified while `git diff` shows nothing — after every single build. Worse, a byte-for-byte freshness gate reads the machine instead of the code: the rendered wiki (§2.10) or a golden image (§6) goes red because the checkout used CRLF and the renderer wrote LF. The pin moves that from "works on my box" to a property of the repo. When a repo already holds CRLF blobs, correct it once with `git add --renormalize .` in the same commit that adds the file.
 
