@@ -1,0 +1,6 @@
+# Line endings are a fact of the repo, not the box that checked it out.
+# LF in the tree; CRLF only for Windows shell scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

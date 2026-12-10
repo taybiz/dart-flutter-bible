@@ -17,3 +17,4 @@
 - [Hardware & Platform](Hardware-and-Platform)
 - [Identity & Distribution](Identity-and-Distribution)
 - [Theming](Theming)
+- [Packaging & Installers](Packaging-and-Installers)
