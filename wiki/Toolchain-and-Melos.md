@@ -10,6 +10,7 @@
 | Docs | Terse `///` on declarations and their public members (1–2 lines, what+why) — **never as a file header** — dartdoc/pub.dev-ready |
 | Tests | `dart test` |
 | Dependencies | every declared dependency labelled inline with its SPDX license; permissive-only unless a recorded decision (§14) |
+| Line endings | a `.gitattributes` in every repo pinning `* text=auto eol=lf`; CRLF only for `*.bat`/`*.cmd`/`*.ps1` (§2.11) |
 
 ### 2.1 Melos: the canonical script contract (required)
 
@@ -295,6 +296,19 @@ Three consequences, stated plainly:
 - **No CI YAML, and no `on: push`.** There is no trigger to reason about and no step that runs only "in CI" — a step nobody runs locally is a step nobody can trust. Anything that must happen on a change is a melos script, invoked by whatever lands the change.
 - **Publishing is ours too — and it rides the ship flow.** Nothing ships from a hosted action — not an artifact, a docs site, or a wiki. Generated output is shipped **as code**: it is rendered by a script into the repo, committed, and gated for freshness. This repo renders the wiki into `wiki/` (`scripts/sync-wiki.sh --render wiki`); publishing copies that tree and pushes it. The publish is a step of the get-and-ship flow — whoever gets the change and ships it runs the publish then — **never a scheduled or cron publisher**.
 - **The rule is self-enforcing.** A test asserts `.github/workflows/` carries no workflow file (§2.8): the pipeline cannot fork into a hosted job by accident, because the same `dart test` that would have run it instead fails on it.
+
+### 2.11 Line endings are pinned in the repo, not the box
+
+Every repo carries a **`.gitattributes`**, and its first rule is `* text=auto eol=lf`. Line endings then belong to the **repository**, not to whichever machine checked it out, so the bytes are identical on every box. CRLF is opted into only for the Windows shell scripts that need it:
+
+```
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+```
+
+Why this is not optional: a Windows dev or agent box runs `core.autocrlf=true` by default. With **no** `.gitattributes`, git checks every LF blob out as **CRLF**, and any checked-in *generated* file then reports a **phantom diff** — a file git calls modified while `git diff` shows nothing — after every single build. Worse, a byte-for-byte freshness gate reads the machine instead of the code: the rendered wiki (§2.10) or a golden image (§6) goes red because the checkout used CRLF and the renderer wrote LF. The pin moves that from "works on my box" to a property of the repo. When a repo already holds CRLF blobs, correct it once with `git add --renormalize .` in the same commit that adds the file.
 
 ---
 
