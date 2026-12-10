@@ -299,7 +299,7 @@ Three consequences, stated plainly:
 
 ### 2.11 Line endings are pinned in the repo, not the box
 
-Every repo carries a **`.gitattributes`**, and its first rule is `* text=auto eol=lf`. Line endings then belong to the **repository**, not to whichever machine checked it out, so the bytes are identical on every box. CRLF is opted into only for the Windows shell scripts that need it:
+Every repo — **any git-based project**, not only Dart ones — carries a **`.gitattributes`**, and its first rule is `* text=auto eol=lf`. Line endings then belong to the **repository**, not to whichever machine checked it out, so the bytes are identical on every box. CRLF is opted into only for the Windows shell scripts that need it:
 
 ```
 * text=auto eol=lf
