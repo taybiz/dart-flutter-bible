@@ -166,7 +166,7 @@ Each package exposes **exactly one public entry point**: `lib/<package_name>.dar
 - Consumers import the barrel only — **never** `package:thing/src/...` paths. `src/` is an implementation detail.
 - Barrels are **hand-maintained** (part of the one-class-per-file discipline): one export line per public class. No codegen, no wildcard exports.
 - What's exported *is* the public API: nothing gets into the barrel until it's deliberate. Private-by-default beats doc-marking later.
-- Publishing and the wiki rendering both assume this: the barrel is the contract a package ships. It is hand-written doctrine; nothing generates it.
+- Publishing assumes this: the barrel is the contract a package ships. It is hand-written doctrine; nothing generates it.
 
 ### 2.7 Code placement: tests first, `example/` only for packages
 
@@ -294,7 +294,7 @@ The pipeline **is** the `melos:` script contract (§2.1). `melos run verify` (ge
 
 Three consequences, stated plainly:
 - **No CI YAML, and no `on: push`.** There is no trigger to reason about and no step that runs only "in CI" — a step nobody runs locally is a step nobody can trust. Anything that must happen on a change is a melos script, invoked by whatever lands the change.
-- **Publishing is ours too — and it rides the ship flow.** Nothing ships from a hosted action — not an artifact, a docs site, or a wiki. Generated output is shipped **as code**: it is rendered by a script into the repo, committed, and gated for freshness. This repo renders the wiki into `wiki/` (`scripts/sync-wiki.sh --render wiki`); publishing copies that tree and pushes it. The publish is a step of the get-and-ship flow — whoever gets the change and ships it runs the publish then — **never a scheduled or cron publisher**.
+- **Publishing is ours too — and it rides the ship flow.** Nothing ships from a hosted action — not an artifact, not a docs site. Generated output is shipped **as code**: it is rendered by a script into the repo, committed, and gated for freshness (a golden image, a generated lockfile, a rendered manual). The publish is a step of the get-and-ship flow — whoever gets the change and ships it runs the publish then — **never a scheduled or cron publisher**.
 - **The rule is self-enforcing.** A test asserts `.github/workflows/` carries no workflow file (§2.8): the pipeline cannot fork into a hosted job by accident, because the same `dart test` that would have run it instead fails on it.
 
 ### 2.11 Line endings are pinned in the repo, not the box
@@ -312,6 +312,6 @@ Every repo — **any git-based project**, not only Dart ones — carries a **`.g
 
 **The files are not identical repo to repo, and should not be.** Those three lines are the *floor*, not a fixture to copy verbatim. Windows shell scripts (`.bat`/`.cmd`/`.ps1`) always need CRLF; a **native Windows app** may need more — its `.sln`/`.vcxproj`, `.rc`, `.manifest`, or whatever its toolchain mangles LF on. Add those as the project actually needs them, and no further: a blanket `* text=auto eol=crlf` throws away the LF house style for the many files that never cared. Be reasonable — force neither LF onto a file a Windows tool corrupts, nor CRLF onto a file that has no business with it.
 
-Why this is not optional: a Windows dev or agent box runs `core.autocrlf=true` by default. With **no** `.gitattributes`, git checks every LF blob out as **CRLF**, and any checked-in *generated* file then reports a **phantom diff** — a file git calls modified while `git diff` shows nothing — after every single build. Worse, a byte-for-byte freshness gate reads the machine instead of the code: the rendered wiki (§2.10) or a golden image (§6) goes red because the checkout used CRLF and the renderer wrote LF. The pin moves that from "works on my box" to a property of the repo. When a repo already holds CRLF blobs, correct it once with `git add --renormalize .` in the same commit that adds the file.
+Why this is not optional: a Windows dev or agent box runs `core.autocrlf=true` by default. With **no** `.gitattributes`, git checks every LF blob out as **CRLF**, and any checked-in *generated* file then reports a **phantom diff** — a file git calls modified while `git diff` shows nothing — after every single build. Worse, a byte-for-byte freshness gate reads the machine instead of the code: a generated golden image (§6) goes red because the checkout used CRLF and the renderer wrote LF. The pin moves that from "works on my box" to a property of the repo. When a repo already holds CRLF blobs, correct it once with `git add --renormalize .` in the same commit that adds the file.
 
 ---
