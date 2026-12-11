@@ -98,6 +98,12 @@
 - The packaging step is a `melos run <task>` SCRIPT per target (§2.1, §2.10) — no hosted runner; signing keys are INPUTS the script reads from the estate signing store, never committed.
 - The §16 identity is a property of the ARTIFACT, not the tree: the verify step (§16.3) reads the BUILT package, and "shipped = the store copy moved" (§16.5) holds only if the file that moved carried it.
 
+## DATES & TIMES (§19)
+- A moment is stored and carried in **UTC**, and rendered in a chosen zone — NEVER stored in local time. Entity fields hold UTC (`isUtc` true); the store holds a UTC `DateTime`/epoch; a document is ISO-8601 with a `Z`; the codec translates the wire form as the §1.5 key↔handle map does for ids. A bare `2026-01-31T09:00` (no `Z`, no offset) is every zone and none.
+- The **display time zone is an APP SETTING** (§13.7) beside theme and locale — user-settable, default = the **device's own zone** (a value, not an assumption baked into the formatter); every instant the UI renders goes through it, and the zone is named where it is not obvious.
+- A user-CHOSEN zone needs an **IANA zone table + a zone-aware projection** (`package:timezone`, `TZDateTime`; BSD-2-Clause) — `DateTime.toLocal()` only ever gives the DEVICE's zone (the browser's on web). Reading the device zone for the default is a platform plugin (`flutter_timezone`). An **instant and a recurring wall-clock time-of-day are different types** (an alarm drifts across DST on purpose) — say which a field is.
+- Gate: a store/codec round-trip asserts `isUtc`; a bare `DateTime.now()` in the domain/usecase rings is refused. Register (is the zone named, is the default right) stays in review (§10.31).
+
 ## BOOTSTRAP (new project)
 1 read compact (or full) bible; 2 root pubspec with `workspace:` + `melos:` scripts block (no melos.yaml; melos REQUIRED — §9.2); 3 packages: domain / usecases / 2 datasource adapters / app; 4 resolution: workspace + dart pub get; 5 contracts first (entities, failures, I*Repository, datasource interfaces); 6 at least two repository adapters + contract suite from day one (a package shipping NO adapter: the contract suite alone, declared in AGENTS.md — §3.6); 7 lints incl. public_member_api_docs + todo:error; dart analyze --fatal-infos --fatal-warnings clean (ZERO diagnostics of any severity); 8 first usecase (documented, business-param call, named params) + both-sides test; 9 gate = `melos run verify` (analyze + test) run by us — NO GitHub Actions, no `.github/workflows` (§2.10); 10 dart_arch_test boundary test (direction + cycle-free, over the resolved graph) as part of dart test; 11 operating docs from templates/ (AGENTS-<topology>.md → AGENTS.md + queue (BACKLOG or backlog/ board) + CHANGELOG; fill placeholders, delete empty Deviation stubs).
 
@@ -126,6 +132,9 @@
 - Theming (§17): ONE theme function builds both brightnesses; colour traces to a single token source (never a retyped hex); semantic states carry icon+label; contrast measured; type/icons/spacing each one scale; theme built at the composition root; raw colour literals gated.
 - Packaging & installers (§18): an app ships as its platform's package, SIGNED — MSIX on Windows (`msix` package), a signed APK/AAB on Android, a `.deb`/AppImage/Flatpak on Linux; the packaging step is a `melos run` script and the signing key is an estate input, never in the repo.
 - Line endings (§2.11): every repo carries a `.gitattributes` pinning `* text=auto eol=lf` (CRLF only for `*.bat`/`*.cmd`/`*.ps1`) — LF belongs to the repo, not the box; without it a Windows `core.autocrlf=true` checkout of an LF blob shows a phantom diff and reddens a byte-for-byte freshness gate.
+
+- Dates & times (§19): UTC at rest; rendered through a user-settable display time zone (an app setting §13.7, default = the device zone); a chosen zone projects through an IANA table (`package:timezone`), never a hand-added offset; an instant is not a wall-clock time-of-day.
+- Convergence of docs: `<name>.md` is the only authority; repo README/AGENTS link, never restate.
 
 ## LINKS
 - Repo: https://github.com/taybiz/dart-flutter-bible · Wiki: https://github.com/taybiz/dart-flutter-bible/wiki
