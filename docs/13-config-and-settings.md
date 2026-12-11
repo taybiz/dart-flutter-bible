@@ -174,6 +174,8 @@ Not all settings belong in a config file. Distinguish:
 
 **Config file** is for startup parameters the user controls before the app runs. **App settings** are runtime preferences the app manages on the user's behalf.
 
+One preference has a section of its own. The **display time zone** is an app setting, not config: the app stores and carries every instant in UTC and renders it through the zone the user chooses — defaulting to the device's own zone — so it belongs here beside theme and locale, and its rule is §19.2.
+
 For Flutter apps, expose settings through the app's state layer (§8.2) — Riverpod providers by default — over sembast or drift backing. For CLI/TUI apps, a plain JSON/YAML file at the same platform-standard path, read on startup and written on change, is sufficient.
 
 ### 13.8 Secrets

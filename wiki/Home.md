@@ -27,6 +27,7 @@
 | [16 — App Identity & Distribution](Identity-and-Distribution) | Icon set (adaptive + legacy + each target), name, theme; what "shipped" means |
 | [17 — Theming](Theming) | One theme, both brightnesses, colour from tokens, type/icons/spacing, dark mode |
 | [18 — Packaging & Installers](Packaging-and-Installers) | The release artifact per target: MSIX on Windows, signed APK/AAB on Android, signed + scripted |
+| [19 — Dates & Times](Dates-and-Times) | UTC at rest, a display-timezone app setting, the zone table, instant vs wall-clock |
 | [Repo-doc templates](templates/README.md) | Copyable AGENTS/queue/CHANGELOG/README scaffolds per topology |
 
 ## Wiki

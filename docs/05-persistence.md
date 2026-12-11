@@ -105,5 +105,6 @@ typedef UnitOfWork = Future<Either<F, T>> Function<F, T>({
 - Repositories orchestrate and validate; datasources do mechanical I/O. No business logic in a datasource, no I/O in a repository.
 - All datasource methods return `Either`/`TaskEither` with the datasource failure hierarchy. `tryCatch` lives here.
 - **The adapter owns the naming map (§1.5).** Repository methods keep the business names (`accountHandle`); DTOs, codecs, document readers and writers may say `id`, because that is the wire's word. Stored keys keep their names, and the key↔handle map lives in the repo's `AGENTS.md` — the adapter translates, business code never guesses.
+- **A stored timestamp is UTC (§19).** A moment is one UTC instant (`isUtc` true) from the entity to the store — a UTC `DateTime` column, an epoch integer, an ISO-8601 string with a `Z` — never a local reading and never an offset-less string; the codec translates the wire's form the way the adapter translates a stored key. Projection through a user-chosen zone happens at the UI boundary, not here.
 
 ---

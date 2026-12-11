@@ -24,6 +24,9 @@
 - [`msix` package](https://pub.dev/packages/msix) — builds and wraps the Flutter Windows bundle into a signed MSIX in one step (§18.2, §18.3).
 - [Create a certificate for package signing](https://learn.microsoft.com/windows/msix/package/create-certificate-package-signing) — the self-signed *test* certificate vs a real code-signing certificate (§18.3).
 - [Sign your app (Android)](https://developer.android.com/studio/publish/app-signing) — the keystore a release APK/AAB is signed with (§18.2).
+- [IANA time zone database](https://www.iana.org/time-zones) — the zone/offset/DST table a user-chosen time zone projects through (§19.3).
+- [`package:timezone`](https://pub.dev/packages/timezone) — the IANA database and zone-aware `TZDateTime` (BSD-2-Clause); core `DateTime` carries no zone table, and `toLocal()` only gives the device's zone (§19.3).
+- [`flutter_timezone`](https://pub.dev/packages/flutter_timezone) — reads the *device's* own zone for the display-time-zone default (Apache-2.0, §19.2).
 
 ---
 [Home](Home) · [README](https://github.com/taybiz/dart-flutter-bible)
