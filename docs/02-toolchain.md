@@ -142,6 +142,8 @@ reports a pass while any diagnostic remains has not passed.
 
 We are a Dart shop — **always**. Structural changes to `.dart` files are made with Dart tooling (`dart format`, targeted edits, or a small `dart run` script), and a Dart repo's **own tooling is Dart**: an icon generator, a pack assembler, a validator, a fixture builder — each is a `dart run` tool. **Python is never a tool in a Dart repo**, for any job, over files of any kind. (Shell stays for what shell is for: the `melos` scripts and thin build glue.) This is non-negotiable and applies to agent workflows too.
 
+**Scope, and one deliberate exception.** The rule binds the estate's **Dart/Flutter repos**; a repo that is not a Dart project — the `infra` ops repo — keeps whatever tooling it likes, and Python is fine there. And the **Dagger CI module is the exception** that shows the rule is about the repo's *own* tooling, not a blanket language ban: Dagger supports Python well and a Dart-only run was tried and came out merely adequate, so the module stays Python. In a world where Python exists and Dagger supports it, that is the right tool for the CI engine's own module. `melos run verify` is still the gate (§2.10); Dagger only wraps it.
+
 ### 2.4 Docs: terse, always — and never a file header
 
 Public **declarations and their members** — classes, enums, extension types, top-level functions, and the public methods/fields on them — get a terse `///` doc comment (**at least one line, never more than two**). Say *what* it is and *why* it exists; never restate the implementation. This is a hard requirement: pub.dev scores on doc coverage (`public_member_api_docs`) and every dartdoc-style generator needs real comments to produce anything useful.
