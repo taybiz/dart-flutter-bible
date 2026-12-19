@@ -60,7 +60,12 @@ Content import is a capability, so it obeys §15's shape: a port in the domain, 
 - **The app never redistributes licensed content.** Import is a user-authenticated fetch or a user-supplied file, nothing else — that is what makes licensed content legal to bring in at all.
 - **Each item's licence and attribution are carried in the manifest and shown on the surface** (§17 surface rules): a source declares who made the item and under what terms, and the app repeats that rather than claiming content it does not own.
 
-### 20.9 What a gate can check, and what stays in review
+### 20.9 A source is data, not a codebase
+
+- **A source repo is static content** — the items, their manifest, a `NOTICE` and a `README`. It carries **no executable code**: no build script, no generator, no shell. Nothing inside it runs; it is content a person can read and a tool can assemble.
+- **The assembler and validator live with the consumer core**, as a tool/CLI beside the domain that defines the format — dogfooding the same reader and the same digest recipe the app uses. A generator checked into the content repo is a **second writer** of the format, which is exactly the drift the one-manifest rule exists to prevent.
+
+### 20.10 What a gate can check, and what stays in review
 
 The checkable half earns a test (§2.8): a manifest parse and a digest round-trip against a **checked-in fixture the app did not produce**; a test that the app ships **no** content items (no item files under `assets/`) and that presence is imported-only, with the empty state rendering; and a grep-style refusal of a token held anywhere but the secret-store adapter. The register half — is the credential in the keystore, is the licence shown, is the network off the play surface — stays in review (§10.32).
 
