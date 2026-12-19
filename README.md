@@ -28,6 +28,7 @@
 | [17 — Theming](docs/17-theming.md) | One theme, both brightnesses, colour from tokens, type/icons/spacing, dark mode |
 | [18 — Packaging & Installers](docs/18-packaging-and-installers.md) | The release artifact per target: MSIX on Windows, signed APK/AAB on Android, signed + scripted |
 | [19 — Dates & Times](docs/19-dates-and-times.md) | UTC at rest, a display-timezone app setting, the zone table, instant vs wall-clock |
+| [20 — Content Sources](docs/20-content-sources.md) | Importing user content: a file the user opens or an HTTPS source they authenticate, the user's credential in the platform keystore, a manifest + per-item digest, offline-first |
 | [Repo-doc templates](templates/README.md) | Copyable AGENTS/queue/CHANGELOG/README scaffolds per topology |
 
 ## License

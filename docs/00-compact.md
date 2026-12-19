@@ -1,6 +1,6 @@
 > ⚠️ **BOT-ONLY FILE — humans, stay out.**
 > This is the compact, token-cheap ingest blob for agents. **Do not hand-edit it.**
-> Edit the human docs (`docs/01`–`docs/18`), then regenerate this blob
+> Edit the human docs (`docs/01`–`docs/20`), then regenerate this blob
 > (ask an agent: "regenerate docs/00-compact.md from the other docs/ files").
 > The full sections are authoritative; this blob is derived and drifts the moment it's hand-edited.
 
@@ -104,6 +104,15 @@
 - A user-CHOSEN zone needs an **IANA zone table + a zone-aware projection** (`package:timezone`, `TZDateTime`; BSD-2-Clause) — `DateTime.toLocal()` only ever gives the DEVICE's zone (the browser's on web). Reading the device zone for the default is a platform plugin (`flutter_timezone`). An **instant and a recurring wall-clock time-of-day are different types** (an alarm drifts across DST on purpose) — say which a field is.
 - Gate: a store/codec round-trip asserts `isUtc`; a bare `DateTime.now()` in the domain/usecase rings is refused. Register (is the zone named, is the default right) stays in review (§10.31).
 
+## CONTENT SOURCES & USER IMPORTS (§20)
+- User-supplied content (a private or licensed Bible, deck, or pack) arrives by ONE of two channels: a **local file** the user opens (share sheet / file picker — no network, no credential; the floor) or a **remote source** (a manifest URL over HTTPS with a credential the USER supplies). NEVER a developer/estate credential.
+- The credential lives in the **platform secure store** (Android Keystore / iOS Keychain via `flutter_secure_storage`), NEVER `shared_preferences`/config/a URL/git, and is sent only as an `Authorization` header. HTTPS only — SSH is not a device mechanism.
+- The source is a **manifest** (`{spec, version, items:[{id, path, name, version, digest, description, license, attribution, sourceUrl}]}`) + a directory of files; a **digest per ITEM** (sorted relpath + content hash, prefixed `sha256:`); the manifest is DERIVED, never hand-edited; import only the selected items and record PER ITEM (an untaken item never reads as held).
+- Imported content lands in app-support, **never written into the shipped assets**; the bundled default stays read-only and default; presence = `bundled ∪ imported` by item id (one row, marked).
+- **Offline-first**: an import/update is the ONLY network moment; no network on the read/play surface; the update check is at start + an explicit control, only with a network, silent offline, no timer/poll/push, applied only on the user's confirmation.
+- The source is an **adapter behind a domain port** (≥2 adapters — a local file + an HTTPS source — + a contract suite over a fake, §3); one reader serves a bundled and an imported item (never a second parser); the host (Gitea/GitHub/file) is behind the seam.
+- **Never redistribute** licensed content (user-authenticated fetch or user-file only); carry each item's licence/attribution and show it on the surface (§17).
+
 ## BOOTSTRAP (new project)
 1 read compact (or full) bible; 2 root pubspec with `workspace:` + `melos:` scripts block (no melos.yaml; melos REQUIRED — §9.2); 3 packages: domain / usecases / 2 datasource adapters / app; 4 resolution: workspace + dart pub get; 5 contracts first (entities, failures, I*Repository, datasource interfaces); 6 at least two repository adapters + contract suite from day one (a package shipping NO adapter: the contract suite alone, declared in AGENTS.md — §3.6); 7 lints incl. public_member_api_docs + todo:error; dart analyze --fatal-infos --fatal-warnings clean (ZERO diagnostics of any severity); 8 first usecase (documented, business-param call, named params) + both-sides test; 9 gate = `melos run verify` (analyze + test) run by us — NO GitHub Actions, no `.github/workflows` (§2.10); 10 dart_arch_test boundary test (direction + cycle-free, over the resolved graph) as part of dart test; 11 operating docs from templates/ (AGENTS-<topology>.md → AGENTS.md + queue (BACKLOG or backlog/ board) + CHANGELOG; fill placeholders, delete empty Deviation stubs).
 
@@ -134,10 +143,11 @@
 - Line endings (§2.11): every repo carries a `.gitattributes` pinning `* text=auto eol=lf` (CRLF only for `*.bat`/`*.cmd`/`*.ps1`) — LF belongs to the repo, not the box; without it a Windows `core.autocrlf=true` checkout of an LF blob shows a phantom diff and reddens a byte-for-byte freshness gate.
 
 - Dates & times (§19): UTC at rest; rendered through a user-settable display time zone (an app setting §13.7, default = the device zone); a chosen zone projects through an IANA table (`package:timezone`), never a hand-added offset; an instant is not a wall-clock time-of-day.
+- User content import (§20): two channels — a local file the user opens (the floor) and a remote manifest URL over HTTPS with the **user's own** credential kept in the platform keystore (never ours); the source is a manifest + a directory of files with a per-item digest, landing beside the bundled content and never inside it (presence = `bundled ∪ imported` by item id); the import is the only network moment (offline-first); never redistribute licensed content — carry and show each item's licence/attribution.
 - No published docs surface/mirror (§11.1): the bible is read from `docs/` in the repo (GitHub renders the markdown); the GitHub wiki was retired — a generated copy is a second truth that needs its own gates, and once let §13 sit absent for five weeks.
 - Convergence of docs: `<name>.md` is the only authority; repo README/AGENTS link, never restate.
 
 ## LINKS
 - Repo: https://github.com/taybiz/dart-flutter-bible
 - Examples: `example/` — bible_samples package, gate-tested (`melos run verify`: dart analyze --fatal-infos --fatal-warnings + dart test)
-- Full docs: docs/01-architecture.md .. docs/19-dates-and-times.md (this blob = docs/00-compact.md)
+- Full docs: docs/01-architecture.md .. docs/20-content-sources.md (this blob = docs/00-compact.md)
