@@ -23,7 +23,7 @@ A launcher icon is not a file; it is a **set**, and each platform reads a differ
 
 Two rules keep the set honest:
 
-- **One source mark, generated — never hand-drawn per platform.** A single tool (the `tool/make_icons.py` pattern from `learn_me_flutter`) renders every member from one master art and one background colour, so the set cannot disagree with itself and a re-render is byte-identical. Hand-drawing six targets is how five of them go stale.
+- **One source mark, generated — never hand-drawn per platform.** A single **Dart** tool (a `tool/make_icons.dart`, per §2.3 — never a Python script) renders every member from one master art and one background colour, so the set cannot disagree with itself and a re-render is byte-identical. Hand-drawing six targets is how five of them go stale.
 - **The adaptive pair is the one you will miss, and the one modern Android actually uses.** A bare `ic_launcher.png` with no `mipmap-anydpi-v26` is a squashed bitmap inside whatever mask the launcher imposes. The web maskable icon and the Android foreground are the **same art at the same safe zone** (usually the mark at ~72%), which is exactly why one generator produces both.
 
 ### 16.3 The gate that keeps the icon
