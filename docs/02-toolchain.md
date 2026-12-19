@@ -138,9 +138,9 @@ reports a pass while any diagnostic remains has not passed.
   obvious). Never `// ignore_for_file:`, and no rule disabled in `analysis_options.yaml`.
   When a lint fires everywhere, treat the code as the wrong part, not the lint.
 
-### 2.3 Dart-first editing
+### 2.3 A Dart shop — Dart tooling, always
 
-We are a Dart shop. Structural changes to `.dart` files are made with Dart tooling (`dart format`, targeted edits), never with Python/shell text-munging scripts. This is non-negotiable and applies to agent workflows too.
+We are a Dart shop — **always**. Structural changes to `.dart` files are made with Dart tooling (`dart format`, targeted edits, or a small `dart run` script), and a Dart repo's **own tooling is Dart**: an icon generator, a pack assembler, a validator, a fixture builder — each is a `dart run` tool. **Python is never a tool in a Dart repo**, for any job, over files of any kind. (Shell stays for what shell is for: the `melos` scripts and thin build glue.) This is non-negotiable and applies to agent workflows too.
 
 ### 2.4 Docs: terse, always — and never a file header
 
