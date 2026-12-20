@@ -22,7 +22,7 @@
 ### 1.1 The Four Laws
 
 1. **1.1.1** — **Dependencies point inward**, without exception. Domain knows nothing about application, UI, or datasources. Application knows domain. UI knows everything *through interfaces*. Nothing outside the center knows anything concrete about it.
-2. **1.1.2** — **Entities are the center.** Pure Dart classes: immutable (`const` constructors), value equality (`equatable`), no I/O, no Flutter imports. Operations return **new instances**.
+2. **1.1.2** — **Entities are the center.** Pure Dart classes: immutable (`const` constructors *where the initializer permits* — a constructor that enforces an invariant in its own body, a clamp or a wrapped `List.unmodifiable`, cannot be `const`, and the invariant is the requirement), value equality (`equatable`), no I/O, no Flutter imports. Operations return **new instances**.
 3. **1.1.3** — **Flow runs one way:** UI → use case → repository interface → datasource adapter. No sideways jumps, no UI talking to a datasource, no use case instantiating a widget.
 4. **1.1.4** — **Exceptions belong to the UI boundary.** Everywhere inside the bulls-eye, failure is a *value* (fpdart `Either`/`TaskEither`). Only the outermost ring may throw or catch: failures are typed values you return, not control flow you jump through.
 
