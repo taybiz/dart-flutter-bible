@@ -144,6 +144,16 @@ reports a pass while any diagnostic remains has not passed.
   obvious). Never `// ignore_for_file:`, and no rule disabled in `analysis_options.yaml`.
   When a lint fires everywhere, treat the code as the wrong part, not the lint.
 
+- **A private field *can* take a named initializing formal — test before you suppress.**
+  `prefer_initializing_formals` fires on `C({required T thing}) : _thing = thing`, which reads
+  like the only shape available when the field must stay private; it is not.
+  `C({required this._thing})` is legal, keeps `_thing` private, and exposes the **public** name
+  at the call site — callers still write `thing:`, so the API does not change. Measured on a
+  throwaway package (Dart 3.13.7): `const A({required this._x})` with `A(x: 1)` from another
+  library compiles, `dart analyze` reports nothing, and `_x` stays private. The lint's own
+  suggestion is therefore the fix, and an `// ignore:` on that shape is a suppression whose
+  stated reason is false.
+
 ### 2.3 A Dart shop — Dart tooling, always
 
 We are a Dart shop — **always**. Structural changes to `.dart` files are made with Dart tooling (`dart format`, targeted edits, or a small `dart run` script), and a Dart repo's **own tooling is Dart**: an icon generator, a pack assembler, a validator, a fixture builder — each is a `dart run` tool. **Python is never a tool in a Dart repo**, for any job, over files of any kind. (Shell stays for what shell is for: the `melos` scripts and thin build glue.) This is non-negotiable and applies to agent workflows too.
