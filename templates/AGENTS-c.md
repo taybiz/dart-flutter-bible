@@ -24,7 +24,7 @@ flow (`melos version` → the changelog + tag, `melos publish`).
 name: <thing_package>
 version: 0.1.0
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'  # a floor, not a pin — raise it freely when a dependency needs it
 dev_dependencies:
   melos: ^8.8.0
 melos:

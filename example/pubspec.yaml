@@ -2,7 +2,7 @@ name: bible_samples
 description: Executable samples of the Dart/Flutter bible doctrine.
 publish_to: none
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'
 
 dependencies:
   equatable: ^3.0.0        # MIT
