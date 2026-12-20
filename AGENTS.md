@@ -16,7 +16,7 @@ This is the **Dart/Flutter Bible**: a standards repo (doctrine docs + gate-teste
 
 ## Housekeeping
 
-- **Open work lives on the `backlog/` board** (`backlog task list`), not in a root `BACKLOG.md`. Doctrine proposals and fixables are tasks; the decision record stays in `docs/11-decisions.md` (bible §1.3).
+- **There is no work list in this repo — no `backlog/` folder, no root `BACKLOG.md`.** Doctrine is the `docs/` tree and it changes by PR only: a gap, a wrong sentence, or a fixable wording defect is raised to the owner, never queued here. The decision record is `docs/11-decisions.md`; consumer repos keep their own queues (bible §1.3).
 - **README claims are gated.** `example/test/readme_contract_test.dart` reads `README.md` and `example/README.md` as data and resolves what they name: the links and paths exist, every `melos run <task>` is in the `melos:` block, the package the sample names is its `name:`. Rename a doc, a script or the package and the gate goes red — fix the README in the same change (bible §1.6).
 - **This file's routing is gated too.** `example/test/agents_contract_test.dart` reads `AGENTS.md` as data: the doctrine range it names must resolve — both endpoints exist, and they are the first and last files in `docs/`. Add or rename a doctrine doc and the gate goes red until the range above is corrected in the same change.
 - Keep the working tree clean before committing: `dart format`; `dart analyze --fatal-infos --fatal-warnings` reporting **zero diagnostics of any severity** (errors, warnings, infos — "clean" means literally nothing); `dart test`.
