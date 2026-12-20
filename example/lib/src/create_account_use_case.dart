@@ -13,8 +13,7 @@ class CreateAccountUseCase {
   /// Wraps the [repository] in the required unit of work — required so no caller
   /// leaves "no transaction" unsaid. A store that cannot roll back is wired with
   /// [noOpUnitOfWork] where this operation is built (§5.5).
-  const CreateAccountUseCase(this._repository, {required UnitOfWork unitOfWork})
-    : _unitOfWork = unitOfWork;
+  const CreateAccountUseCase(this._repository, {required this._unitOfWork});
 
   /// Creates the account, or [AccountAlreadyExists].
   Future<Either<AccountFailure, Account>> call({
