@@ -2,8 +2,9 @@
 
 Dart/Flutter project, Topology A (one workspace repo). Conforms to the
 [Dart/Flutter Bible](https://github.com/taybiz/dart-flutter-bible) — everything
-below is this repo's deviations + local wiring only; the doctrine is linked, not
-restated (bible §1.3 D.R.Y.).
+below is this repo's local wiring only — deliberate divergences live in their own
+`DEVIATIONS.md` (created with the first one, never kept empty); the doctrine is linked,
+not restated (bible §1.3 D.R.Y.).
 
 ## Reading order
 
@@ -22,13 +23,14 @@ restated (bible §1.3 D.R.Y.).
     - `<thing>_datasource_memory/` — adapter 3 (test double + contract verification)
   - `apps/<thing>_flutter/` — UI ring; **the only place exceptions live**
 
-## Deviations from the bible (rare — keep this list empty unless deliberate)
+## Deviations
 
-- _None yet._
-  - Note: a deviation is only "deliberate" when the bible is vague or wrong and
-    this repo must live with the divergence (bible §1.3). A **fixable defect** —
-    code clearly in the wrong — is an item in the repo's queue to fix, never a deviation
-    to accept.
+Deliberate divergences from the bible live in this repo's own `DEVIATIONS.md` — a file with
+one job, created when the FIRST deviation lands and **never kept as an empty stub**: it
+exists when it has something to say, and does not exist otherwise (bible §1.3). Nothing
+about deviations is recorded in this file. A deviation is only "deliberate" when the bible
+is vague or wrong and this repo must live with the divergence; a **fixable defect** — code
+clearly in the wrong — is an item in the repo's queue to fix, never a deviation to accept.
 
 ## Ids & handles
 

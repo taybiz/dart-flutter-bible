@@ -84,7 +84,7 @@ One bang for weak copyleft (file-level: `MPL-2.0`), three for strong (`GPL-*`, `
 
 ## 14.3 Recording an exception
 
-A barred (or weak-copyleft) dependency is never a quiet addition. It is a **documented decision**, recorded the way every other deviation is (§1.3, §10.15a): a named entry under "Deviations" in the consuming repo's `AGENTS.md`, stating the dependency, its license, and why. Where the exception changes the gate (§14.4), the same change widens that repo's allow-set in its gate test — so the exception is visible in a diff, reviewed like any other code, and never smuggled in through a license the gate did not know to look for.
+A barred (or weak-copyleft) dependency is never a quiet addition. It is a **documented decision**, recorded the way every other deviation is (§1.3, §10.15a): a named entry in the consuming repo's `DEVIATIONS.md`, stating the dependency, its license, and why. Where the exception changes the gate (§14.4), the same change widens that repo's allow-set in its gate test — so the exception is visible in a diff, reviewed like any other code, and never smuggled in through a license the gate did not know to look for.
 
 ## 14.4 Enforcement — the dependency-license gate
 
