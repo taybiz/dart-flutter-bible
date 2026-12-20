@@ -56,7 +56,7 @@ A repo that genuinely holds **one** package — a published package, or a pure-D
 ```yaml
 name: thing_package              # the package IS the workspace root
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'  # a floor, not a pin — raise it freely when a dependency needs it
 dev_dependencies:
   melos: ^8.8.0
 melos:

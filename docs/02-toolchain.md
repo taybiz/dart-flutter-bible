@@ -2,7 +2,7 @@
 
 | Thing | Doctrine |
 |---|---|
-| Dart SDK | `sdk: '>=3.10.0 <4.0.0'` — floor 3.10, never 4.x |
+| Dart SDK | a **floor, never a pin** — our baseline is `sdk: '>=3.12.0 <4.0.0'`, and a member MAY declare a higher floor when its dependencies or toolchain require it |
 | Package manager | pub (Dart 3.5+ **pub workspaces**) |
 | Monorepo | Native **pub workspaces** (`workspace:` + `resolution: workspace`); **melos required** — the canonical script contract (`melos run` = the CI/agent entry point) |
 | Formatter | `dart format` only |
@@ -11,6 +11,12 @@
 | Tests | `dart test` |
 | Dependencies | every declared dependency labelled inline with its SPDX license; permissive-only unless a recorded decision (§14) |
 | Line endings | a `.gitattributes` in every repo — **LF by default** (`* text=auto eol=lf`), CRLF only where the platform requires it (`*.bat`/`*.cmd`/`*.ps1`, plus a native Windows app's own files) (§2.11) |
+
+**The Dart SDK constraint is a floor, not a pin.** Every package declares one — an unconstrained `sdk:` is a repo that will one day resolve against a language version nobody ever tested. But the number is *that repo's own answer to its own dependencies*, never a house version to defend:
+
+- **Raise it freely.** A pub workspace resolves **once** for all its members, so a single dependency's `sdk:` constraint sets the floor for everyone. Declaring the higher number is the correct response; pinning the member back and shipping a lockfile that does not resolve is not.
+- **Never lower it to match this page.** The baseline above says where the estate builds today — it moves as the SDK moves, and a repo sitting *above* it is conformant, not deviant. A repo *below* it is a question, not a verdict: 3.12 is a norm, not a gate.
+- **A raised floor is not a deviation.** It is a fact about the dependency graph, so it belongs in the `pubspec.yaml` (and in the `CHANGELOG.md` if it moved) — **not** in `DEVIATIONS.md`, and never a thing to argue about (§1.3).
 
 ### 2.1 Melos: the canonical script contract (required)
 
@@ -33,7 +39,7 @@ Root `pubspec.yaml`:
 name: my_workspace
 publish_to: none
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'  # a floor, not a pin — raise it freely when a dependency needs it
 workspace:
   - packages/thing_domain
   - packages/thing_usecases
@@ -61,7 +67,7 @@ Each package `pubspec.yaml`:
 ```yaml
 name: thing_domain
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'  # a floor, not a pin — raise it freely when a dependency needs it
 resolution: workspace
 ```
 
