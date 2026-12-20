@@ -72,6 +72,7 @@ Rules for Topology C:
 - The root package keeps its publishable metadata (`version`, `repository`, `topics`, …). Being a workspace root changes nothing about what ships to pub.dev.
 - `melos bootstrap` writes `melos_<package>.iml` into the root, so `*.iml` belongs in `.gitignore` or it rides into the published archive.
 - The gate calls the scripts (`dart run melos run analyze`), never the raw commands, so a script that rots fails the build instead of quietly passing.
+- The **`dart_arch_test` boundary test ships here too** (§2.9). With one package there is no *cross-package* direction to assert, so that half is vacuous by construction — but the other half binds: workspace-wide cycle-freedom (`shouldBeFreeOfCycles(allFiles(), graph)` over the resolved graph), with the `lib/src/` door closed behind the barrel. Intra-package ring direction is expressible when the repo wants it stated — the same plain `package:` URI prefix assertions §2.9 prescribes, e.g. `package:thing/src/domain/` never reaching `package:thing/src/presentation/`. `example/` in this repo is the live single-package pattern.
 - The release is a plain `vX.Y.Z` tag — package-prefixed tags are for workspace members.
 
 ### 3.4 The application layer is the facade
