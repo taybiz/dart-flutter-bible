@@ -261,9 +261,9 @@ void main() {
 
   setUpAll(() async {
     // Point at the workspace root (the nearest ancestor whose pubspec.yaml has
-    // `workspace:`). Never derive the root from Platform.script — under some
-    // runners (`dart test`) it points at the runner's kernel snapshot in a
-    // scratch dir, so the graph comes back empty and every rule passes
+    // `workspace:`). Never derive the root from Platform.script — under `dart
+    // test`, the gate's own runner, it points at the runner's kernel snapshot in
+    // a scratch dir, so the graph comes back empty and every rule passes
     // vacuously. Directory.current + walk-up is reliable.
     graph = await Collector.buildGraph(workspaceRoot());
   });
@@ -287,7 +287,7 @@ void main() {
 Notes (verified against a two-package pub workspace):
 - **`Collector.buildGraph` resolves the full import graph across the whole workspace** — real analyzer resolution keyed by canonical `package:` URIs. Point it at the workspace root and it sees every member package. This is what substring/folder heuristics (and `import_rules` in practice) cannot do.
 - **The glob DSL is package-name-blind — do not use it for package boundaries.** `dart_arch_test` strips the `package:<name>/` prefix before matching, so whole-package patterns (`filesMatching('thing_domain/**')`, `defineOnion`/`defineLayers` keyed on package names) match **nothing** in a multi-package workspace, and a cross-package violation that should fail passes unnoticed. Write **plain assertions over `package:` URIs** (the `checkBoundary` helper above) for direction. `filesMatching('**')` / `allFiles()` still match everything, so workspace-wide cycle checks work.
-- **Root resolution: use `Directory.current` + walk-up, never `Platform.script`.** Under some runners (`dart test`) `Platform.script` points at the runner's kernel snapshot in a scratch dir, so a graph built from it is empty and every rule passes vacuously (verified). The `workspaceRoot()` helper walks up from CWD to the `workspace:` pubspec. See the live, CI-run test in `example/test/architecture_test.dart` for the working pattern.
+- **Root resolution: use `Directory.current` + walk-up, never `Platform.script`.** Under `dart test` `Platform.script` points at the runner's kernel snapshot in a scratch dir (`…/dart_test.<id>/kernel.<id>/test.dart_1.dill`, measured on 3.13.7), so a graph built from it is empty and every rule passes vacuously. This is **not** "some runners": `dart test` is the Tests row (§2.1) and §2.8 makes the boundary test one, so it is the case the gate *always* runs in — hedging it invites a reader to assume they are in a safe case that does not exist. The `workspaceRoot()` helper walks up from CWD to the `workspace:` pubspec. See the live test in `example/test/architecture_test.dart` for the working pattern.
 - `shouldBeFreeOfCycles(allFiles(), graph)` is the cycle gate; it is workspace-wide and reliable.
 - It is **self-enforcing by construction**: a real test, no config files, no codegen — CI already runs it with `dart test`.
 - Keep fine-grained structural conventions (naming, `///` docs, sealed/base, param shape) in the **analyze lint gate** — do **not** re-encode them as a second arch-test layer (D.R.Y., §1). The arch test owns *direction*; lints own *shape*.
