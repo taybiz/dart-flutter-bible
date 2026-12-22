@@ -333,3 +333,27 @@ Every repo — **any git-based project**, not only Dart ones — carries a **`.g
 Why this is not optional: a Windows dev or agent box runs `core.autocrlf=true` by default. With **no** `.gitattributes`, git checks every LF blob out as **CRLF**, and any checked-in *generated* file then reports a **phantom diff** — a file git calls modified while `git diff` shows nothing — after every single build. Worse, a byte-for-byte freshness gate reads the machine instead of the code: a generated golden image (§6) goes red because the checkout used CRLF and the renderer wrote LF. The pin moves that from "works on my box" to a property of the repo. When a repo already holds CRLF blobs, correct it once with `git add --renormalize .` in the same commit that adds the file.
 
 ---
+
+### 2.12 Pub resolution: the estate mirror, never pub.dev
+
+Every committed `pubspec.lock` resolves its hosted packages from the **estate pub mirror**,
+`https://pub.lab.taybiz.com` (`PUB_HOSTED_URL`; phase 4 of the estate's artifact mirrors) — **not**
+`https://pub.dev`.
+
+A lock records the host each package resolved from, so a resolve on a box with `PUB_HOSTED_URL` set
+writes the mirror url for every hosted entry — and *that* is the url the repository ships. A
+committed lock naming `pub.dev` is drift: it was resolved on a box where the mirror was not set, and
+it points the estate's own builds back at the public host the mirror exists to remove.
+
+**Why the old "portability" argument does not hold.** The reverse was once argued — a committed lock
+must name `pub.dev`, or a lane without the mirror cannot resolve (charstrata's CS-32). That premise
+is dead: the pipeline is **not a hosted service** (§2.10). The only consumers of a committed lock are
+our own boxes — the estate's runner included — and every one of them resolves through the mirror.
+There is no external runner on `pub.dev` to break. (Supersedes CS-32, reversed 2026-12-22.)
+
+**Enforced per repo.** A test reads the committed lock (`git show HEAD:pubspec.lock`) and fails if any
+hosted `url:` is not `https://pub.lab.taybiz.com`, or if `pub.dev` appears at all — the shape
+charstrata's `workspace_lock_test.dart` already carries, with the host flipped. Reading HEAD, not the
+working copy, keeps a gate green through a normal local resolve loop.
+
+---
