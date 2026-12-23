@@ -2,8 +2,7 @@
 
 Dart/Flutter project, Topology B (core repo + UI repo). Conforms to the
 [Dart/Flutter Bible](https://github.com/taybiz/dart-flutter-bible) — everything
-below is this repo's local wiring only — deliberate divergences live in their own
-`DEVIATIONS.md` (created with the first one, never kept empty); the doctrine is linked,
+below is this repo's local wiring only; the doctrine is linked,
 not restated (bible §1.3 D.R.Y.).
 
 This file sits in the **core** repo. The UI repo gets its own AGENTS.md
@@ -33,16 +32,6 @@ The UI repo (`<thing>_flutter`, separate) consumes this core via **git dependenc
 (dependency_overrides → local core checkout during cross-repo dev). Contract tests
 live in core, **never** in the UI repo. Platform bits (`path_provider`, `sqlite3_flutter_libs`)
 resolve in the UI's composition root, never in core packages.
-
-## Deviations
-
-Deliberate divergences from the bible live in this repo's own `DEVIATIONS.md` — a file with
-one job: an optional list of *stated and accepted* exceptions, created when the FIRST one
-lands and **never kept as an empty stub** — it exists when it has something to say, and does
-not exist otherwise (bible §1.3). An entry may or may not be tied to a queue item. Nothing
-about deviations is recorded in this file. A deviation is only "deliberate" when the bible
-is vague or wrong and this repo must live with the divergence; a **fixable defect** — code
-clearly in the wrong — is an item in the repo's queue to fix, never a deviation to accept.
 
 ## Ids & handles
 
