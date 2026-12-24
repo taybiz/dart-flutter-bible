@@ -1,0 +1,13 @@
+[modules.python-sdk]
+source = "dagger.io/sdk/python"
+
+[sdks.python]
+module = "python-sdk"
+
+[modules.dart_flutter_bible]
+main = true
+source = ".dagger/modules/dart_flutter_bible"
+
+[sdks.python.scopes.".dagger/modules/dart_flutter_bible"]
+is-module = true
+name = "dart_flutter_bible"
