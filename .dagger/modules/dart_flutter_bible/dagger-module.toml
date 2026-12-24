@@ -1,0 +1,5 @@
+name = "dart_flutter_bible"
+
+[entrypoint]
+kind = "dang"
+source = "./sdk/entrypoint"
