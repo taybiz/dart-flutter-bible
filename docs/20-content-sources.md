@@ -42,10 +42,10 @@ Any source — a file or an HTTPS endpoint — has the same shape, so one reader
 
 ### 20.6 Offline-first: the import is the only network moment
 
-Content is local once taken; the network is a delivery detail, not a runtime dependency.
+Content is local once taken; the network is a delivery detail, not a runtime dependency. An app opens on its reading surface, so the **launch path is part of that surface**: a service call fired at start IS a network call on the read surface, and it is a doctrine violation.
 
-- **No network on the reading/playing surface, ever.** An import or an update is the only moment the app opens the network, and it must never creep onto the surface that consumes the content.
-- **An update check** runs at start **and** from an explicit control, **only with a network**, is **silent (not an error) when offline**, uses **no timer, no background poll, no push**, and applies **only on the user's confirmation**.
+- **No network on the reading/playing surface, ever.** An import or an update is the only moment the app opens the network, and it must never creep onto the surface that consumes the content — which includes `main()` and everything that runs up to the first frame. An app with no internet opens, lists what it holds and plays exactly as it does online; a network failure may cost content, never the app.
+- **An update check** runs **only from an explicit control** the user presses — **never at start, never on resume** — **only with a network**, is **silent (not an error) when offline**, uses **no timer, no background poll, no push**, and applies **only on the user's confirmation**.
 
 ### 20.7 The source is an adapter behind a domain port
 
